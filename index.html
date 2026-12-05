@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ring Atelier · Ring style explorer</title>
+    <meta
+      name="description"
+      content="Compare ring settings and emerald-cut proportions, browse jewelry catalog images, and save a brief for your jeweler."
+    />
+    <meta name="theme-color" content="#faf8f4" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Ring Atelier<small>A personal style explorer</small>
+        </div>
+        <nav aria-label="Ring Atelier">
+          <button id="navExplore" onclick="go('explore')">Explore</button
+          ><button id="navEmerald" onclick="openEmerald()">Emerald cut</button
+          ><button id="navPhotos" onclick="go('photos')">Real rings</button
+          ><button id="navBand" onclick="go('band')">Band fit</button
+          ><button
+            id="navBoard"
+            aria-label="Inspiration board"
+            onclick="go('board')"
+          >
+            ♡ <span id="heartCount">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="app"></main>
+    <dialog id="modal" class="modal" aria-labelledby="detail-title"></dialog>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script defer src="catalog.js"></script>
+    <script defer src="references.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>

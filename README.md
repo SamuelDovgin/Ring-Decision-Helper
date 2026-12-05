@@ -1,0 +1,29 @@
+# Ring Atelier
+
+Ring Atelier is a visual ring-style explorer for pairing an engagement-style ring with an existing wedding band. Open the [live app](https://samueldovgin.github.io/Ring-Decision-Helper/).
+
+- **Explore** starts with eight setting families and guides you through setting details, ten center shapes, and a concept gallery.
+- **Emerald cut** compares ten length-to-width ratios from 1.10:1 to 2.00:1, north–south and east–west orientations, seven setting families, and options for metal tone, stone-size impression, and setting height.
+- **Real rings** includes 129 images from the Messi Jewelry March 2026 catalog and external retailer references. Catalog references carry the model number and PDF page and can be linked directly.
+- **Band fit** records the existing band's dimensions and fit preference, then previews a saved concept alongside it.
+- **Inspiration board** brings saved concepts and references together with your notes. Export a text brief, copy it, or print the board.
+
+Concept views are schematic. The catalog attributes describe visible design features and colors. A jeweler can confirm physical measurements, materials, stone details, and clearance.
+
+Favorites, band measurements, and notes are stored in the current browser. The app has no account, analytics, or server-side profile. A copied reference link shares the selected catalog item, and an exported brief contains the details you entered.
+
+## Run locally
+
+Open `index.html` directly or serve the folder from its root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Visit `http://localhost:8000`. The local catalog assets work without retailer servers. External reference images and source links need internet access.
+
+## GitHub Pages
+
+Publish the root of `main` in **Settings → Pages → Deploy from a branch**. The app uses relative assets and requires no build step. Future pushes to `main` publish updates.
+
+The selected catalog crops live in `assets/catalog/`. Their captions and filter data are in `catalog.js`. Images are credited to their original suppliers.
