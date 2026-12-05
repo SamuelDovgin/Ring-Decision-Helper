@@ -14,7 +14,7 @@ Favorites, band measurements, and notes are stored in the current browser. The a
 
 ## Add to the iPhone Home Screen
 
-Open the live app in Safari, then choose **Share → Add to Home Screen**. Leave **Open as Web App** enabled if Safari offers the option. Ring Atelier uses its own Home Screen icon and opens in a standalone window.
+Open the live app in Safari, then choose **Share → Add to Home Screen**. Leave **Open as Web App** enabled if Safari offers the option. Ring Atelier opens in a standalone window. The tab and Home Screen icons feature a white emerald-cut diamond above a gold ring.
 
 ## Project context
 
