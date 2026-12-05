@@ -1,0 +1,22 @@
+{
+  "name": "Ring Atelier",
+  "short_name": "Ring Atelier",
+  "description": "Explore ring styles, compare settings and save a jeweler brief.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#faf8f4",
+  "background_color": "#faf8f4",
+  "icons": [
+    {
+      "src": "assets/icons/ring-atelier-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/ring-atelier-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

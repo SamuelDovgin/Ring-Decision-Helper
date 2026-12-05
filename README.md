@@ -12,6 +12,14 @@ Concept views are schematic. The catalog attributes describe visible design feat
 
 Favorites, band measurements, and notes are stored in the current browser. The app has no account, analytics, or server-side profile. A copied reference link shares the selected catalog item, and an exported brief contains the details you entered.
 
+## Add to the iPhone Home Screen
+
+Open the live app in Safari, then choose **Share → Add to Home Screen**. Leave **Open as Web App** enabled if Safari offers the option. Ring Atelier uses its own Home Screen icon and opens in a standalone window.
+
+## Project context
+
+See [Product context](docs/product-context.md) for the design goals and how the app is organized. [AGENTS.md](AGENTS.md) records the conventions to keep when changing it.
+
 ## Run locally
 
 Open `index.html` directly or serve the folder from its root:

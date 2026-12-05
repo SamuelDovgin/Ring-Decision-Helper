@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="velvet" cx=".39" cy=".28" r=".76">
+      <stop stop-color="#245b46"/>
+      <stop offset=".62" stop-color="#123729"/>
+      <stop offset="1" stop-color="#071b15"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#ae7f48"/>
+      <stop offset=".27" stop-color="#f7dda4"/>
+      <stop offset=".61" stop-color="#d9aa68"/>
+      <stop offset=".84" stop-color="#ffe8bb"/>
+      <stop offset="1" stop-color="#b38754"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#bcf2cb"/>
+      <stop offset=".46" stop-color="#5baa82"/>
+      <stop offset="1" stop-color="#163f31"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M0 0h128v128H0z" fill="url(#velvet)"/>
+  <ellipse cx="64" cy="105" rx="30" ry="5" fill="#061912" opacity=".46"/>
+  <ellipse cx="64" cy="77" rx="39" ry="17" fill="none" stroke="url(#gold)" stroke-width="5.5"/>
+  <path d="M27 85c6 11 20 16 37 16s31-5 37-16" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M53 26h22l11 11v27L75 75H53L42 64V37Z" fill="#112c22" opacity=".6" transform="translate(0 2)"/>
+  <path d="M53 25h22l10 10v27L75 72H53L43 62V35Z" fill="url(#stone)" stroke="url(#gold)" stroke-width="3.75" stroke-linejoin="round"/>
+  <path d="M57 33h14l6 6v19l-6 6H57l-6-6V39Z" fill="#235b42" stroke="#d2efc7" stroke-width="1.15"/>
+  <path d="m53 25 4 8h14l4-8ZM43 35l8 4v19l-8 4ZM75 25l10 10-8 4-6-6Z" fill="#b8edc7" opacity=".74"/>
+  <path d="m75 72-4-8H57l-4 8Zm10-37-8 4v19l8 4Z" fill="#15432f" opacity=".7"/>
+  <path d="M59 38h10l3 4v13l-3 4H59l-3-4V42Z" fill="url(#stone)" opacity=".92"/>
+  <path d="M60 40h8l3 3M51 58l-8 4" fill="none" stroke="#e4ffe5" stroke-width="1.1" stroke-linecap="round" opacity=".83"/>
+</svg>
