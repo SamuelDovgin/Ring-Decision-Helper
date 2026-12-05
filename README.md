@@ -5,12 +5,13 @@ Ring Atelier is a visual ring-style explorer for pairing an engagement-style rin
 - **Explore** starts with eight setting families and guides you through setting details, ten center shapes, and a concept gallery.
 - **Emerald cut** compares ten length-to-width ratios from 1.10:1 to 2.00:1, north–south and east–west orientations, seven setting families, and options for metal tone, stone-size impression, and setting height.
 - **Real rings** includes 129 images from the Messi Jewelry March 2026 catalog and external retailer references. Catalog references carry the model number and PDF page and can be linked directly.
+- **Size & specs** shows how big a center stone looks on a hand, from 0.5 to 5 ct, in every shape, with prongs, a bezel, or a halo and next to her band. It turns carat weight into approximate millimeters, compares sizes or shapes side by side, and asks picture-first questions about stone type, color, clarity, accent stones, metal, setting height, and band width. Every question has a "Not sure yet" answer, and a glossary explains the terms a jeweler is likely to use.
 - **Band fit** records the existing band's dimensions and fit preference, then previews a saved concept alongside it.
-- **Inspiration board** brings saved concepts and references together with your notes. Export a text brief, copy it, or print the board.
+- **Inspiration board** brings saved concepts and references together with your notes, shows which shapes, metals, and styles your saves lean toward, and lists your saved sizes and specs. Export a text brief, copy it, or print the board.
 
-Concept views are schematic. The catalog attributes describe visible design features and colors. A jeweler can confirm physical measurements, materials, stone details, and clearance.
+Concept views are schematic. The catalog attributes describe visible design features and colors. Size on a hand uses typical diamond proportions for each shape, so millimeters are approximate. A jeweler can confirm physical measurements, materials, stone details, and clearance.
 
-Favorites, band measurements, and notes are stored in the current browser. The app has no account, analytics, or server-side profile. A copied reference link shares the selected catalog item, and an exported brief contains the details you entered.
+Favorites, band measurements, notes, and size and spec choices are stored in the current browser. The app has no account, analytics, or server-side profile. A copied reference link shares the selected catalog item, and an exported brief contains the details you entered.
 
 ## Add to the iPhone Home Screen
 

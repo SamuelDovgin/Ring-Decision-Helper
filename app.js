@@ -137,6 +137,25 @@ const metals = [
   ["white", "White gold / platinum", "#d4d9db"],
   ["rose", "Rose gold", "#d7a18d"],
 ];
+const metalTones = {
+  yellow: ["#79531e", "#f8df9d", "#b68a39", "#fff2bc", "#a47a30"],
+  white: ["#777e80", "#f9ffff", "#b3b9bc", "#fff", "#828a90"],
+  rose: ["#8b4f42", "#ffe1cd", "#c38b78", "#fff0e3", "#aa6b57"],
+};
+const bandStyles = [
+  ["plain", "Straight plain band"],
+  ["pave", "Straight pavé diamond band"],
+  ["channel", "Straight channel-set band"],
+  ["eternity", "Eternity diamond band"],
+  ["curved", "Curved / contoured band"],
+  ["unknown", "Not sure"],
+];
+const fitChoices = [
+  ["flush", "Flush / no visible gap"],
+  ["small", "Small gap is fine"],
+  ["nest", "Contoured or nesting fit"],
+  ["unsure", "Not sure yet"],
+];
 const colors = {
   white: ["#ffffff", "#dbe4eb", "#a6b5c4", "#687783", "#f5f7f8", "#b9c4cc"],
   blue: ["#e3f0ff", "#406eaf", "#1e3a76", "#142856", "#7d9ed2", "#30538f"],
@@ -269,6 +288,7 @@ let favorites = load("favorites", {}),
     notes: "",
   }),
   notes = load("notes", ""),
+  ringSpecs = loadSpecs(load("specs", null)),
   state = {
     tab: "explore",
     step: 0,
@@ -282,6 +302,7 @@ let favorites = load("favorites", {}),
     references: { ...referenceDefaults },
     referenceLimit: 24,
     bandPick: "",
+    sizer: { ...sizerDefaults },
   };
 let seq = 0;
 function spec(
@@ -384,12 +405,15 @@ function gem(
   edgeW = 0,
   ratio = "",
 ) {
-  let a = pathPoints(shape),
-    d = dims(shape, ratio),
-    c = colors[col] || colors.white;
-  let p = a.map(([u, v]) => [u * r * d[0], v * r * d[1]]);
+  const d = dims(shape, ratio);
+  const p = pathPoints(shape).map(([u, v]) => [u * r * d[0], v * r * d[1]]);
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${facets(shape, p, col, edge, edgeW)}</g>`;
+}
+// Facets for a stone outline centered on 0,0. col is a colors key or a palette.
+function facets(shape, p, col = "white", edge = "none", edgeW = 0) {
+  const c = Array.isArray(col) ? col : colors[col] || colors.white;
   let inn = p.map(([u, v]) => [u * 0.51, v * 0.51]);
-  let str = `<g transform="translate(${x} ${y}) rotate(${rot})"><polygon points="${pts(p)}" fill="${c[1]}" stroke="${edge === "none" ? c[2] : edge}" stroke-width="${edge === "none" ? 0.65 : edgeW}" stroke-linejoin="round"/>`;
+  let str = `<polygon points="${pts(p)}" fill="${c[1]}" stroke="${edge === "none" ? c[2] : edge}" stroke-width="${edge === "none" ? 0.65 : edgeW}" stroke-linejoin="round"/>`;
   let step = ["emerald", "asscher"].includes(shape);
   for (let i = 0; i < p.length; i++) {
     let j = (i + 1) % p.length;
@@ -404,16 +428,11 @@ function gem(
   str += `<polygon points="${pts(inn.map(([u, v]) => [u * 0.83, v * 0.83]))}" fill="${c[0]}" opacity="${step ? 0.57 : 0.24}" stroke="${c[0]}" stroke-width=".5"/>`;
   if (step)
     str += `<polygon points="${pts(p.map(([u, v]) => [u * 0.76, v * 0.76]))}" fill="none" stroke="${c[0]}" stroke-width="1.1" opacity=".8"/>`;
-  return str + "</g>";
+  return str;
 }
 function renderRing(r, view = "front", stack = false) {
   const n = "r" + ++seq,
-    m =
-      {
-        yellow: ["#79531e", "#f8df9d", "#b68a39", "#fff2bc", "#a47a30"],
-        white: ["#777e80", "#f9ffff", "#b3b9bc", "#fff", "#828a90"],
-        rose: ["#8b4f42", "#ffe1cd", "#c38b78", "#fff0e3", "#aa6b57"],
-      }[r.metal] || [];
+    m = metalTones[r.metal] || [];
   const g = `url(#${n}g)`,
     s = r.sub,
     f = r.f;
@@ -815,7 +834,7 @@ function explore() {
   ];
   let path = `<div class="steps">${steps.map((s, i) => `<button class="${state.step === i ? "current" : ""}" ${i > state.step ? "disabled" : ""} onclick="stepTo(${i})">${i + 1}. ${s}</button>${i < 3 ? "<span>›</span>" : ""}`).join("")}</div>`;
   if (state.step === 0)
-    return `<section class="hero"><div class="hero-copy"><h1>Find your ring style</h1><p>Compare center stones and settings, see how they pair with a wedding band, and save your favorites for a jeweler.</p><div class="toolbar hero-actions"><button class="primary" onclick="openEmerald()">Explore emerald cuts →</button><button onclick="openReferences()">Browse real rings →</button><button onclick="exploreAll()">Browse design concepts</button></div></div><button class="hero-art hero-image" onclick="openCatalog('msr-475')" aria-label="View emerald cut in a yellow-tone bezel">${catalogImage(catalogById.get("msr-475"), "eager")}<span>Messi Jewelry · MSR-475</span></button></section>${path}${heading("01 / Start broad", "Which settings catch your eye?", "Choose a family to compare settings, stone shapes and wedding-band pairings.")}<div class="grid familygrid">${families.map((f) => familyCard(sample(f.id, f.subs[0][0]), f.name, f.desc, `choose('${f.id}')`, "Explore family →", catalogById.get(familyCovers[f.id]))).join("")}</div>`;
+    return `<section class="hero"><div class="hero-copy"><h1>Find your ring style</h1><p>Compare center stones and settings, see how big a stone looks on a hand, and save your favorites for a jeweler.</p><div class="toolbar hero-actions"><button class="primary" onclick="openEmerald()">Explore emerald cuts →</button><button onclick="openReferences()">Browse real rings →</button><button onclick="exploreAll()">Browse design concepts</button></div></div><button class="hero-art hero-image" onclick="openCatalog('msr-475')" aria-label="View emerald cut in a yellow-tone bezel">${catalogImage(catalogById.get("msr-475"), "eager")}<span>Messi Jewelry · MSR-475</span></button></section><section class="howto" aria-label="How Ring Atelier works"><button onclick="jumpTo('families')"><b>1</b><span><strong>Save what catches your eye</strong><small>Tap ♡ on any ring. No ring terms needed.</small></span></button><button onclick="go('specs')"><b>2</b><span><strong>Choose a size and stone</strong><small>See carat weights on a hand, then note the details.</small></span></button><button onclick="go('band')"><b>3</b><span><strong>Fit it to her band</strong><small>Add her band, then export a brief for a jeweler.</small></span></button></section><p class="small howto-terms">New to ring terms? <button class="text-button" onclick="openRingWords()">See ring words, decoded</button></p>${path}<div id="families" class="anchor">${heading("01 / Start broad", "Which settings catch your eye?", "Choose a family to compare settings, stone shapes and wedding-band pairings.")}</div><div class="grid familygrid">${families.map((f) => familyCard(sample(f.id, f.subs[0][0]), f.name, f.desc, `choose('${f.id}')`, "Explore family →", catalogById.get(familyCovers[f.id]))).join("")}</div>`;
   if (state.step === 1 && f)
     return `${path}${heading("02 / Refine the silhouette", f.name, "Choose a more specific design, or keep the whole family in play.")}<div class="toolbar"><button onclick="stepTo(0)">← All families</button><button class="primary" onclick="choose('${f.id}','all')">See all ${f.name.toLowerCase()} →</button></div><div class="grid familygrid">${f.subs.map((s) => familyCard(sample(f.id, s[0]), s[1], s[2], `choose('${f.id}','${s[0]}')`, "", catalogFor({ family: f.id, detail: s[0] })[0])).join("")}</div>${catalogSection("More from this family", { family: f.id })}`;
   if (state.step === 2 && f)
@@ -840,7 +859,7 @@ function explore() {
       ["side", "Side profile"],
     ],
     state.view,
-  )}</select></label><button onclick="go('board')">View saved ♡</button></div>${catalogSection("Catalog examples for this selection", matches, sub?.[0])}<div class="count">${Math.min(rs.length, state.limit)} of ${rs.length.toLocaleString()} concept combinations · size impressions are not carat weights</div><div class="grid" style="margin-top:12px">${rs.slice(0, state.limit).map(ringCard).join("")}</div>${rs.length > state.limit ? `<div class="more"><button class="primary" onclick="state.limit+=36;render()">Show 36 more designs</button></div>` : ""}<div class="note">These concept illustrations show how design choices change the silhouette. Confirm setting height and band clearance with your jeweler.</div>`;
+  )}</select></label><button onclick="go('board')">View saved ♡</button><button onclick="openSizer('${matches.shape || ""}')">Carat sizes on a hand</button></div>${catalogSection("Catalog examples for this selection", matches, sub?.[0])}<div class="count">${Math.min(rs.length, state.limit)} of ${rs.length.toLocaleString()} concept combinations · size impressions are not carat weights</div><div class="grid" style="margin-top:12px">${rs.slice(0, state.limit).map(ringCard).join("")}</div>${rs.length > state.limit ? `<div class="more"><button class="primary" onclick="state.limit+=36;render()">Show 36 more designs</button></div>` : ""}<div class="note">These concept illustrations show how design choices change the silhouette. Confirm setting height and band clearance with your jeweler.</div>`;
 }
 function bandPage() {
   const savedRings = Object.entries(favorites).filter(
@@ -857,22 +876,10 @@ function bandPage() {
       )}</select>`
     : "";
   return `${heading("The existing wedding band", "Make them work together", "A centered design is the starting point. The side profile and actual measurements determine whether the rings sit comfortably together.")}<div class="split"><div class="panel"><h3>Her existing band</h3><label for="band-style">Band style</label><select id="band-style" onchange="updateBand('style',this.value)">${options(
-    [
-      ["plain", "Straight plain band"],
-      ["pave", "Straight pavé diamond band"],
-      ["channel", "Straight channel-set band"],
-      ["eternity", "Eternity diamond band"],
-      ["curved", "Curved / contoured band"],
-      ["unknown", "Not sure"],
-    ],
+    bandStyles,
     band.style,
   )}</select><label for="band-metal">Metal tone</label><select id="band-metal" onchange="updateBand('metal',this.value)">${options(metals, band.metal)}</select><label for="band-width">Band width (mm)</label><input id="band-width" type="number" min="0.5" max="12" step="0.1" value="${esc(band.width)}" oninput="updateBand('width',this.value)"><label for="band-height">Band thickness / height above finger (mm, optional)</label><input id="band-height" type="number" min="0.5" max="8" step="0.1" value="${esc(band.height)}" placeholder="Measure with calipers" oninput="updateBand('height',this.value)"><label for="band-gap">Desired fit</label><select id="band-gap" onchange="updateBand('gap',this.value)">${options(
-    [
-      ["flush", "Flush / no visible gap"],
-      ["small", "Small gap is fine"],
-      ["nest", "Contoured or nesting fit"],
-      ["unsure", "Not sure yet"],
-    ],
+    fitChoices,
     band.gap,
   )}</select><label for="band-notes">Other details or measurements</label><textarea id="band-notes" oninput="updateBand('notes',this.value)" placeholder="Ring size, diamonds, photos to send jeweler…">${esc(band.notes)}</textarea><p class="small">Defaults are illustrative, not measurements of her ring.</p></div><div class="panel"><h3>Stack preview</h3>${picker}<div class="largeart" id="band-preview">${renderRing(preview, "stack")}</div><p class="small">Concept overlay only. It does not model curved bands, actual thickness, finger shape or guaranteed clearance.</p><div class="note"><strong>Ask for a flush-fit CAD.</strong><br>Request top, side and cross-section views with the existing band's width, height and ring size. A raised basket or cathedral can help, but its bridge and prongs still need to clear the band. Low bezels and some large halos or side stones can require a gap or contour.</div></div></div>${catalogSection("Wedding-band and ring-stack examples", { family: "fit" })}`;
 }
@@ -899,25 +906,15 @@ function brief() {
     if (r.type === "photo") return `${photos[r.i][0]} / ${photos[r.i][4]}`;
     return `${lookup(r.f).name} / ${subname(r.f, r.sub)} / ${shname(r.shape)}${r.ratio ? ` ${r.ratio}:1 ${r.orientation === "east" ? "east–west" : "north–south"}` : ""} / ${mname(r.metal)} / ${r.size} size impression / ${r.profile} concept profile`;
   });
-  return `RING INSPIRATION BRIEF\nCentered engagement-style ring to pair with existing wedding band.\n\nSAVED DIRECTIONS (${rows.length})\n${rows.map((x, i) => `${i + 1}. ${x}`).join("\n") || "None selected yet"}\n\nEXISTING BAND (verify measurements)\nStyle: ${band.style}\nMetal: ${mname(band.metal)}\nWidth: ${band.width || "unknown"} mm\nThickness: ${band.height || "unknown"} mm\nFit preference: ${band.gap}\nBand notes: ${band.notes || "None"}\n\nPERSONAL NOTES\n${notes || "None"}\n\nJEWELER: Please provide actual stone dimensions, ring size, metal purity, band width/thickness, center height, and CAD of both rings together to confirm fit. Concept drawings are not production specifications.`;
+  const patterns = patternLines();
+  const specs = specText();
+  return `RING INSPIRATION BRIEF\nCentered engagement-style ring to pair with existing wedding band.\n\nSAVED DIRECTIONS (${rows.length})\n${rows.map((x, i) => `${i + 1}. ${x}`).join("\n") || "None selected yet"}${patterns.length ? `\n\nPATTERNS IN SAVED FAVORITES\n${patterns.join("\n")}` : ""}${specs ? `\n\nCENTER STONE & SETTING PREFERENCES (sizes are typical diamond proportions; confirm actual measurements)\n${specs}` : ""}\n\nEXISTING BAND (verify measurements)\nStyle: ${labelFor(bandStyles, band.style)}\nMetal: ${mname(band.metal)}\nWidth: ${band.width ? band.width + " mm" : "unknown"}\nThickness: ${band.height ? band.height + " mm" : "unknown"}\nFit preference: ${labelFor(fitChoices, band.gap)}\nBand notes: ${band.notes || "None"}\n\nPERSONAL NOTES\n${notes || "None"}\n\nJEWELER: Please provide actual stone dimensions, ring size, metal purity, band width/thickness, center height, and CAD of both rings together to confirm fit. Concept drawings are not production specifications.`;
 }
 function boardPage() {
   let vals = Object.entries(favorites);
-  const tally = {};
-  for (const [, ring] of vals) {
-    const family =
-      ring.type === "catalog"
-        ? catalogById.get(ring.id).family
-        : ring.type === "photo"
-          ? photos[ring.i][1]
-          : ring.f;
-    const name = lookup(family)?.name;
-    if (name) tally[name] = (tally[name] || 0) + 1;
-  }
-  let top = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-  return `${heading("Your personal collection", "The inspiration board", "Save whatever feels right. Compare images side by side, then share a clear direction with a jeweler.")}<div class="toolbar"><button class="primary" onclick="downloadBrief()">Export design brief</button><button onclick="copyBrief()">Copy brief</button><button onclick="window.print()">Print / save PDF</button><button onclick="go('band')">Edit band details</button></div>${
+  return `${heading("Your personal collection", "The inspiration board", "Save whatever feels right. Compare images side by side, then share a clear direction with a jeweler.")}<div class="toolbar"><button class="primary" onclick="downloadBrief()">Export design brief</button><button onclick="copyBrief()">Copy brief</button><button onclick="window.print()">Print / save PDF</button><button onclick="go('specs')">Size &amp; specs</button><button onclick="go('band')">Edit band details</button></div>${
     vals.length
-      ? `<div class="panel" style="margin-bottom:16px"><div class="stat">${vals.length} saved</div><p>${top.length ? "Most saved families: " + top.map(([k, n]) => esc(k) + " (" + n + ")").join(" · ") : "Real-ring references saved."}</p></div><div class="grid">${vals
+      ? `<div class="panel board-summary" style="margin-bottom:16px"><div class="stat">${vals.length} saved</div>${leaningsHTML()}</div><div class="grid">${vals
           .map(([, r]) => {
             if (r.type === "catalog") return catalogCard(catalogById.get(r.id));
             return r.type === "photo"
@@ -926,7 +923,7 @@ function boardPage() {
           })
           .join("")}</div>`
       : `<div class="empty"><h3>Nothing saved yet</h3><p>Tap the hearts on any design or real ring.</p><button class="primary" style="margin-top:16px" onclick="go('explore')">Explore styles →</button></div>`
-  }<div class="panel" style="margin-top:22px"><h3>Notes for the jeweler</h3><textarea aria-label="Notes for the jeweler" placeholder="Preferred stone shape, budget, ring size…" oninput="updateNotes(this.value)">${esc(notes)}</textarea><div class="summary">${esc(brief())}</div></div>`;
+  }${specPanel()}<div class="panel" style="margin-top:22px"><h3>Notes for the jeweler</h3><textarea aria-label="Notes for the jeweler" placeholder="Preferred stone shape, budget, ring size…" oninput="updateNotes(this.value)">${esc(notes)}</textarea><div class="summary">${esc(brief())}</div></div>`;
 }
 function updateNotes(value) {
   notes = value;
@@ -991,6 +988,7 @@ function showDetail(key, ring) {
       <div class="toolbar">
         <button aria-pressed="${Boolean(favorites[key])}" onclick="toggleRing('${key}')">${favorites[key] ? "♥ Saved" : "♡ Save concept"}</button>
         <button onclick="openRing('${idFor({ ...ring, profile: ring.profile === "raised" ? "low" : "raised" })}')">Show ${ring.profile === "raised" ? "low" : "raised"} profile</button>
+        <button onclick="openSizer('${ring.shape}','${ring.ratio || ""}','${ring.orientation || ""}')">See sizes on a hand</button>
         <a class="pill" href="${imageSearch(ring)}" target="_blank" rel="noopener">Search for real rings ↗</a>
       </div>
       <div class="split">
@@ -1039,11 +1037,12 @@ function render(top = false) {
       explore,
       emerald: emeraldPage,
       photos: photoPage,
+      specs: specsPage,
       band: bandPage,
       board: boardPage,
     }[state.tab]() +
     `<footer class="footer">Ring Atelier · Original visual concepts for inspiration. Real reference images belong to their respective sources. Ring setting terminology: <a href="https://4cs.gia.edu/en-us/blog/guide-to-ring-settings/" target="_blank" rel="noopener">GIA</a>. Fit guidance: <a href="https://www.adiamor.com/blog/engagement-rings/do-you-need-a-flush-set-engagement-ring" target="_blank" rel="noopener">Adiamor</a>. ${storageOK ? "Favorites are saved locally in this browser." : "Local storage is unavailable; export your brief before closing."}</footer>`;
-  for (let tab of ["explore", "emerald", "photos", "band", "board"])
+  for (let tab of ["explore", "emerald", "photos", "specs", "band", "board"])
     document
       .getElementById("nav" + tab[0].toUpperCase() + tab.slice(1))
       .classList.toggle("active", state.tab === tab);
@@ -1053,6 +1052,15 @@ function render(top = false) {
     if (button.classList.contains("active"))
       button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
+  }
+  // On narrow screens the nav scrolls sideways; keep the current tab in view.
+  const nav = document.querySelector("header nav"),
+    current = nav.querySelector(".active");
+  if (current && nav.scrollWidth > nav.clientWidth) {
+    const navBox = nav.getBoundingClientRect(),
+      box = current.getBoundingClientRect();
+    if (box.left < navBox.left || box.right > navBox.right - 56)
+      nav.scrollLeft += box.left - navBox.left - 12;
   }
   if (top) window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -1174,12 +1182,12 @@ function emeraldPage() {
   if (e.stage === 0)
     return (
       head +
-      `${heading("01 / Stone proportions", "How elongated?", "Compare the outlines at approximately equal face-up area. The drawings show length-to-width ratios.")}<div class="toolbar"><button onclick="ePick('ratio','all',1)">Keep all ratios →</button></div><div class="grid familygrid">${ratios.map((q) => familyCard(eSample(q), q + ":1", +q < 1.3 ? "Nearly square" : +q < 1.5 ? "Compact rectangle" : +q < 1.7 ? "Classic elongated" : +q < 1.9 ? "Slender rectangle" : "Very elongated", `ePick('ratio','${q}',1)`)).join("")}</div>${catalogSection("Emerald-cut catalog rings", { emeraldDiamond: true }, "")}`
+      `${heading("01 / Stone proportions", "How elongated?", "Compare the outlines at approximately equal face-up area. The drawings show length-to-width ratios.")}<div class="toolbar"><button onclick="ePick('ratio','all',1)">Keep all ratios →</button><button onclick="openSizer('emerald','${selected}')">See ratios at real size on a hand</button></div><div class="grid familygrid">${ratios.map((q) => familyCard(eSample(q), q + ":1", +q < 1.3 ? "Nearly square" : +q < 1.5 ? "Compact rectangle" : +q < 1.7 ? "Classic elongated" : +q < 1.9 ? "Slender rectangle" : "Very elongated", `ePick('ratio','${q}',1)`)).join("")}</div>${catalogSection("Emerald-cut catalog rings", { emeraldDiamond: true }, "")}`
     );
   if (e.stage === 1)
     return (
       head +
-      `${heading("02 / Orientation", "Which direction?", "North–south is the conventional vertical orientation. East–west rotates the diamond across the finger.")}<div class="toolbar"><button onclick="ePick('orientation','all',2)">Compare both →</button></div><div class="grid familygrid">${[
+      `${heading("02 / Orientation", "Which direction?", "North–south is the conventional vertical orientation. East–west rotates the diamond across the finger.")}<div class="toolbar"><button onclick="ePick('orientation','all',2)">Compare both →</button><button onclick="openSizer('emerald','${selected}','east')">Try east–west on a hand</button></div><div class="grid familygrid">${[
         ["north", "North–south", "Vertical, classic"],
         ["east", "East–west", "Horizontal, modern"],
       ]

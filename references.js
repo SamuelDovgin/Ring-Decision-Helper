@@ -203,6 +203,7 @@ function catalogDetail(key, id) {
     <p class="catalog-credit">${catalogCredit(ring)}</p><div class="toolbar">
       <button aria-pressed="${Boolean(favorites[key])}" onclick="toggleCatalog('${id}')">${favorites[key] ? "♥ Saved" : "♡ Save reference"}</button>
       <button onclick="copyReference('${id}')">Copy reference link</button>
+      ${ring.shape ? `<button onclick="openSizer('${ring.shape}','','${ring.orientation}')">See sizes on a hand</button>` : ""}
     </div>`;
 }
 
